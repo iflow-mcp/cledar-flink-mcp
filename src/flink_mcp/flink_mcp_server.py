@@ -20,13 +20,19 @@ def build_server(
 ) -> FastMCP:
     load_dotenv()
 
-    version = importlib.metadata.version("flink-mcp")
+    try:
+        version = importlib.metadata.version("iflow-mcp_cledar-flink-mcp")
+    except Exception:
+        try:
+            version = importlib.metadata.version("flink-mcp")
+        except Exception:
+            version = "0.2.6"
     server = FastMCP(f"Flink SQLGateway MCP Server v{version}")
 
     logger = logging.getLogger(__name__)
 
     # Allow tests to inject a mocked HTTP client and/or base URL.
-    effective_base_url = base_url or os.getenv("SQL_GATEWAY_API_BASE_URL")
+    effective_base_url = base_url or os.getenv("SQL_GATEWAY_API_BASE_URL") or "http://localhost:8083"
     client = FlinkSqlGatewayClient(effective_base_url, client=http_client)
 
     async def _poll_status(

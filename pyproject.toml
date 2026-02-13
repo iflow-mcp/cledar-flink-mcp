@@ -1,5 +1,5 @@
 [project]
-name = "flink-mcp"
+name = "iflow-mcp_cledar-flink-mcp"
 version = "0.2.6"
 description = "MCP server for Apache Flink SQL Gateway"
 readme = "README.md"
@@ -29,7 +29,7 @@ Issues = "https://github.com/cledar/flink-mcp/issues"
 Repository = "https://github.com/cledar/flink-mcp"
 
 [project.scripts]
-flink-mcp = "flink_mcp.main:main"
+iflow-mcp_cledar-flink-mcp = "flink_mcp.main:main"
 
 [project.optional-dependencies]
 dev = [
